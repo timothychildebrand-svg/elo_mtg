@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 100 Cards</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background-color: #1e1e2f;
+            color: #ffffff;
+            padding: 30px;
+        }
+        h1 { color: #ff5722; margin-bottom: 5px; }
+        .back-link { display: inline-block; margin-bottom: 30px; color: #a0a0b0; text-decoration: none; border: 1px solid #a0a0b0; padding: 8px 15px; border-radius: 5px; transition: 0.2s;}
+        .back-link:hover { background-color: #a0a0b0; color: #1e1e2f; }
+
+        table {
+            width: 80%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #2a2a40;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #3a3a50; }
+        th { background-color: #3a3a50; color: #ff5722; font-weight: bold; }
+        tr:hover { background-color: #35354d; }
+
+        .rank { width: 10%; text-align: center; font-weight: bold; color: #8888a0;}
+        .rating { width: 20%; text-align: right; font-weight: bold; color: #4caf50;}
+    </style>
+</head>
+<body>
+
+    <h1>Top 100 MTG Cards</h1>
+    <a href="/" class="back-link">← Back to Voting</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th class="rank">Rank</th>
+                <th>Card Name</th>
+                <th class="rating">Elo Rating</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for card in cards %}
+            <tr>
+                <td class="rank">#{{ loop.index }}</td>
+                <td>{{ card[0] }}</td>
+                <td class="rating">{{ card[1]|round|int }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
